@@ -1,0 +1,150 @@
+# bloco 12: posição | espaço (letras) | inglês | português
+0|28|Engine Balance Adjustment|
+29|23|Brake Controller|
+53|33|Displacement Increase|
+87|28|Intake/Exhaust Port Polish|
+116|27|Checking Memory Card...|
+144|10|Day %4d|
+155|4|P.P.|
+160|4|1st.|
+165|4|2nd.|
+170|4|3rd.|
+175|4|4th.|
+180|4|5th.|
+185|4|6th.|
+190|27|CHAMPIONSHIP INFO|
+218|16|- Courses -|
+235|21|- P.P. Bonus -|
+257|21|- Champion Bonus -|
+279|19|- Race Bonus -|
+299|7|Brakes|
+307|14|NA Tuning|
+322|9|Clutch|
+332|12|Transmission|
+345|14|Flywheel|
+360|14|Turbines|
+375|17|Suspension|
+393|16|Stabilizers|
+410|9|Front|
+420|10|Rear|
+431|10|Tires|
+442|9|LENGTH|
+452|9|WIDTH|
+462|7|HEIGHT|
+470|14|TREAD.F|
+485|16|TREAD.R|
+502|11|WHEELBASE|
+514|11|CURB WEIGHT|
+526|9|POWER|
+536|13|TORQUE|
+550|16|FRONT SUSPENSION|
+567|16|REAR SUSPENSION|
+584|13|FRONT TIRE|
+598|13|REAR TIRE|
+612|12|DISPLACEMENT|
+625|13|ENGINE TYPE|
+639|12|ASPIRATION|
+652|5|FR|
+658|5|FF|
+664|3|4WD|
+668|10|MR|
+679|15|RR|
+695|7|PRICE:|
+703|10|DRIVETRAIN|
+714|20|Memory Card 1|
+735|20|Memory Card 2|
+756|21|Complete|
+778|22|Incomplete|
+801|20|Select Gear|
+822|21|Selection Complete|
+844|18|One Moment...|
+863|27|Select Course|
+891|29|Checking Memory Card...|
+921|34|Cannot Find Memory Card|
+956|36|Failed in Accessing Memory Card|
+993|33|Memory Card is Unformatted|
+1027|30|Loading Game Data...|
+1058|27|Cannot Find Game Data...|
+1086|40|Could Not Load Game Data...|
+1127|27|Game Data is Corrupt|
+1155|37|Try Loading from Another Memory Card?|
+1193|40|No Cars in Garage|
+1234|3|YES|
+1238|7|EXIT|
+1246|8|START|
+1255|12|AT|
+1268|8|MT|
+1277|10|None|
+1288|18|Strut|
+1307|22|Trailing Twist Beam|
+1330|21|Double Wishbone|
+1352|16|Multilink|
+1369|23|Parallel-link Strut|
+1393|22|Multilink Beam|
+1416|19|MacPherson Strut|
+1436|21|Semi Trailing Arm|
+1458|17|Torque Arm|
+1476|7|Normal|
+1484|5|Turbo|
+1490|24|Mechanical|
+1515|2|V6|
+1518|2|V8|
+1521|3|V10|
+1525|2|L4|
+1528|2|L6|
+1531|8|RE|
+1540|6|Boxer4|
+1547|6|Boxer6|
+1554|4|SOHC|
+1559|4|DOHC|
+1564|3|OHV|
+1568|16|Rotary|
+1585|12|Racing|
+1598|25|Street Flywheel|
+1624|33|Semi-Racing Flywheel|
+1658|41|Ultra-light Racing Flywheel|
+1700|7|Single|
+1708|7|Twin|
+1716|9|Triple|
+1726|15|Drive Shaft|
+1742|11|Carbon|
+1754|19|Muffler,Air cleaner|
+1774|9|Sports|
+1784|12|Semi Racing|
+1797|12|Racing|
+1810|44|Intercooler|
+1855|29|High Capacity Intercooler|
+1885|17|ROM Tuning|
+1903|19|Front Stabilizer|
+1923|19|Rear Stabilizer|
+1943|7|Soft|
+1951|6|Medium|
+1958|4|Hard|
+1963|14|NA Tuning|
+1978|7|Stage 1|
+1986|8|Stage 2|
+1995|9|Stage 3|
+2005|9|Spec 1|
+2015|9|Spec 2|
+2025|9|Spec 3|
+2035|9|Spec 4|
+2045|26|Weight Reduction Stage 1|
+2072|26|Weight Reduction Stage 2|
+2099|26|Weight Reduction Stage 3|
+2126|14|Gear Type|
+2141|11|Close|
+2153|17|Super Close|
+2171|14|Racing Support|
+2186|25|Racing Modify|
+2212|17|Suspension|
+2230|17|Semi-R : S S|
+2248|17|Semi-R : H S|
+2266|17|Semi-R : S H|
+2284|17|Semi-R : H H|
+2302|15|Racing : S S|
+2318|15|Racing : H S|
+2334|15|Racing : S H|
+2350|15|Racing : H H|
+2366|10|Purchased|
+2377|12|?? ???? ????|
+2390|2|HP|

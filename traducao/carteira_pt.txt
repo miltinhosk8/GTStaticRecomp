@@ -1,0 +1,147 @@
+# Textos da carteira em português (bloco 18 do MESSAGES.DAT). A 1ª linha de cada mensagem é o
+# título, as outras são parágrafos. Não apague as linhas "###".
+# Para gerar: py -3 tools/traducao/mensagens.py montar traducao/original/MESSAGES.DAT traducao/carteira_pt.txt traducao/disco/MESSAGES.DAT
+
+### 01
+Arrancada e frenagem 1
+Acelere a partir do ponto de largada e pare totalmente dentro da área de chegada, a 1.000 metros de distância. Você será reprovado se passar da área de chegada ou se ultrapassar o tempo limite.
+O carro do teste é um Mazda Demio.
+O tempo limite é de 36 segundos.
+
+### 02
+Arrancada e frenagem 2
+Acelere a partir do ponto de largada e pare totalmente dentro da área de chegada, a 1.000 metros de distância. O carro deste teste é mais potente que o do anterior, então você terá de começar a frear mais cedo.
+O carro do teste é um Mitsubishi GTO.
+O tempo limite é de 27 segundos.
+
+### 03
+Noções de curva 1
+Acelere a partir do ponto de largada pela reta, faça a primeira curva e passe pelo portão de chegada no alto da subida. Procure manter uma trajetória suave. Você será reprovado na hora se sair da pista.
+O carro do teste é um Honda del Sol.
+O tempo limite é de 30 segundos.
+
+### 04
+Noções de curva 2
+Acelere a partir do ponto de largada pela reta, faça a primeira curva e passe pelo portão de chegada no alto da subida. Procure manter uma trajetória suave. Você será reprovado na hora se sair da pista.
+O carro do teste é um Nissan Silvia.
+O tempo limite é de 26 segundos.
+
+### 05
+Noções de curva 3
+Acelere a partir do ponto de largada pela reta, faça a primeira curva e passe pelo portão de chegada no alto da subida. Procure manter uma trajetória suave. Você será reprovado na hora se sair da pista.
+O carro do teste é um Mitsubishi GTO.
+O tempo limite é de 25 segundos.
+
+### 06
+Noções de curvas em S 1
+Acelere a partir do ponto de largada, faça o S mantendo uma trajetória suave e passe pelo portão de chegada. Você será reprovado na hora se sair da pista.
+O carro do teste é um Mitsubishi FTO.
+O tempo limite é de 28 segundos.
+
+### 07
+Noções de curvas em S 2
+Acelere a partir do ponto de largada, faça o S mantendo uma trajetória suave e passe pelo portão de chegada. Você será reprovado na hora se sair da pista.
+O carro do teste é um Nissan Silvia.
+O tempo limite é de 27 segundos.
+
+### 08
+Prova final da carteira B
+Volta cronometrada no circuito completo de High Speed Ring. Largue da linha de largada e chegada e complete uma volta.
+O carro do teste é um Mazda Eunos Roadster.
+O tempo limite é de 1 minuto e 22 segundos.
+
+### 09
+Curvas na prática 1
+Acelere a partir do ponto de largada, faça a primeira curva e passe pelo portão de chegada. Cuidado: a reta é mais longa que nos testes anteriores, e você vai chegar à curva mais rápido.
+O carro do teste é um Toyota Supra RZ.
+O tempo limite é de 34 segundos.
+
+### 10
+Curvas na prática 2
+Acelere a partir do ponto de largada, faça a primeira curva à direita e passe pelo portão de chegada. Cuidado: a reta é mais longa que nos testes anteriores, e você vai chegar à curva mais rápido.
+O carro do teste é um Toyota Supra RZ.
+O tempo limite é de 26 segundos.
+
+### 11
+Curvas na prática 3
+Acelere a partir do ponto de largada e faça a primeira curva fechada à direita. Cuidado na curva: ao frear, o carro desvia para a esquerda e fica instável.
+O carro do teste é um Mazda RX-7.
+O tempo limite é de 44 segundos.
+
+### 12
+Sequência de curvas 1
+Passe com eficiência por uma sequência complexa de curvas. O objetivo é aumentar a velocidade média em todos os trechos, sem reduzir à toa.
+O carro do teste é um Nissan Skyline GT-R.
+O tempo limite é de 39 segundos.
+
+### 13
+Sequência de curvas 2
+Teste com várias curvas em S de alta velocidade seguidas de uma curva fechada à esquerda. O objetivo é sair da última curva com mais velocidade. Encostar nos muros gera grandes penalidades de tempo.
+O carro do teste é um Honda Prelude.
+O tempo limite é de 32 segundos.
+
+### 14
+Sequência de curvas 3
+Faça a sequência de curvas que vem depois dos trechos rápidos da pista. Cuidado na primeira curva fechada à direita: o carro desvia para a esquerda, perde velocidade e fica instável. Também é importante manter uma boa trajetória.
+O carro do teste é um Toyota MR2.
+O tempo limite é de 27 segundos.
+
+### 15
+Técnicas avançadas
+Dê cinco voltas neste pequeno circuito especial, de 100 metros por volta. Você vai precisar usar o freio de mão em baixa velocidade e mudar de direção rápido sem rodar.
+O carro do teste é um Subaru Impreza.
+O tempo limite é de 33 segundos.
+
+### 16
+Prova final da carteira A
+Faça a primeira curva à direita, depois um trecho rápido e um grampo à direita. É um teste difícil, que exige fazer duas curvas fechadas em alta velocidade.
+O carro do teste é um Toyota Supra RZ.
+O tempo limite é de 1 minuto e 8 segundos.
+
+### 17
+Volta rápida em High Speed Ring
+Seu tempo de volta será medido a partir da linha de largada e chegada. Como é uma volta no circuito completo, todas as técnicas de pilotagem que você aprendeu serão necessárias.
+O carro do teste é um TVR Griffith.
+O tempo limite é de 1 minuto e 7 segundos.
+
+### 18
+Volta rápida em SS Route 5
+Seu tempo de volta será medido a partir da linha de largada e chegada. Como é uma volta no circuito completo, todas as técnicas de pilotagem que você aprendeu serão necessárias.
+O carro do teste é um Dodge Viper.
+O tempo limite é de 1 minuto e 30 segundos.
+
+### 19
+Volta rápida em Grand Valley
+Seu tempo de volta será medido a partir da linha de largada e chegada. Como é uma volta no circuito completo, todas as técnicas de pilotagem que você aprendeu serão necessárias.
+O carro do teste é um TVR Griffith.
+O tempo limite é de 2 minutos e 3 segundos.
+
+### 20
+Volta rápida em Deep Forest
+Seu tempo de volta será medido a partir da linha de largada e chegada. Como é uma volta no circuito completo, todas as técnicas de pilotagem que você aprendeu serão necessárias.
+O carro do teste é um Dodge Viper.
+O tempo limite é de 1 minuto e 24 segundos.
+
+### 21
+Volta rápida em Autumn Ring
+Seu tempo de volta será medido a partir da linha de largada e chegada. Como é uma volta no circuito completo, todas as técnicas de pilotagem que você aprendeu serão necessárias.
+O carro do teste é um TVR Griffith.
+O tempo limite é de 1 minuto e 24 segundos.
+
+### 22
+Volta rápida em Trial Mountain
+Seu tempo de volta será medido a partir da linha de largada e chegada. Como é uma volta no circuito completo, todas as técnicas de pilotagem que você aprendeu serão necessárias.
+O carro do teste é um Dodge Viper.
+O tempo limite é de 1 minuto e 33 segundos.
+
+### 23
+Volta rápida em SS Route 11
+Seu tempo de volta será medido a partir da linha de largada e chegada. É um circuito longo e complicado. Estude o traçado e tente fazer o menor tempo possível.
+O carro do teste é um TVR Griffith.
+O tempo limite é de 2 minutos e 14 segundos.
+
+### 24
+Prova final da carteira IA
+Seu tempo de volta será medido a partir da linha de largada e chegada. É o circuito de Grand Valley no sentido contrário, com uma série de curvas desconhecidas. Tente manter uma trajetória suave sem perder velocidade.
+O carro do teste é um Dodge Viper.
+O tempo limite é de 1 minuto e 59 segundos.

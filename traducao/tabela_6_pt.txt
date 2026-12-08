@@ -1,0 +1,315 @@
+# bloco 6: posição | espaço (letras) | inglês | português
+0|4|Off|Não
+5|4|On|Sim
+10|19|Save Replay|Salvar replay
+30|17|Delete Replay|Apagar replay
+48|24|Edit Replay Title|Editar título do replay
+73|15|Load Replay|Carregar replay
+89|25|Load Ghost|Carregar fantasma
+115|12|Slot 1|Entrada 1
+128|12|Slot 2|Entrada 2
+141|13|Change Slot|Trocar ent.
+155|7|Exit|Sair
+163|3|Yes|Sim
+167|4|No|Não
+172|20|Memory Card 1|Memory card 1
+193|20|Memory Card 2|Memory card 2
+214|28|Choose Slot|Escolha a entrada
+243|20|Slot 1|Entrada 1
+264|20|Slot 2|Entrada 2
+285|29|Choose Other Slot|Escolha outra entrada
+315|21|Checking...|Verificando...
+337|33|Cannot Find Memory Card|Memory card não encontrado
+371|28|Memory Card Data is Corrupt|Dados do memory card ruins
+400|36|Memory Card is Unformatted|Memory card não formatado
+437|27|Format Memory Card?|Formatar o memory card?
+465|22|Formatting...|Formatando...
+488|27|Formatting Failed|Falha ao formatar
+516|11|Format|Formatar
+528|38|Not Enough Empty Blocks|Blocos livres insuficientes
+567|35|Saving Data Failed|Falha ao salvar
+603|28|Save Data Again?|Salvar de novo?
+632|30|Game Data Already Exists|Já existe um jogo salvo
+663|23|Overwrite Data?|Gravar por cima?
+687|26|Saving...|Salvando...
+714|23|Saved|Salvo
+738|24|Changed|Alterado
+763|10|Deleted|Apagado
+774|22|Save Again|Salvar de novo
+797|7|Cancel|Cancela
+805|20|Load Data?|Carregar dados?
+826|8|Load|Carregar
+835|29|Cannot Find Replay Data|Replay não encontrado
+865|33|Cannot Find Settings Data|Ajustes não encontrados
+899|26|Cannot Find Game Data|Jogo salvo não encontrado
+926|31|Loading Data Failed|Falha ao carregar
+958|35|Incorrect Replay Data|Dados de replay inválidos
+994|34|Incorrect Settings Data|Dados de ajuste inválidos
+1029|27|Incorrect Game Data|Jogo salvo inválido
+1057|24|Load Again?|Carregar de novo?
+1082|22|Loading...|Carregando...
+1105|23|Loaded|Carregado
+1129|18|Load Again|Carregar de novo
+1148|11|Canceled|Cancelado
+1160|31|Checking Memory Card...|Verificando memory card...
+1192|31|Do Not Remove Memory Card|Não retire o memory card
+1224|8|Complete|Pronto
+1233|22|Checking Data...|Verificando dados...
+1256|26|Replay Data may be Corrupt|Replay pode estar ruim
+1283|34|Settings Data may be Corrupt|Ajustes podem estar ruins
+1318|27|Game Data may be Corrupt|Jogo salvo pode estar ruim
+1346|31|Check Again?|Verificar de novo?
+1378|15|Try Again|Tentar de novo
+1394|34|Settings Data is Corrupt|Ajustes corrompidos
+1429|26|Replay Data is Corrupt|Replay corrompido
+1456|40|Overwrite Using New Data?|Gravar por cima com os novos dados?
+1497|15|Overwrite|Gravar por cima
+1513|35|Deleting Corrupt Data|Apagando dados ruins
+1549|23|Deleting...|Apagando...
+1573|24|Changing...|Alterando...
+1598|35|Saving Data Failed|Falha ao salvar
+1634|4|END|FIM
+1639|16|Single Race|Corrida avulsa
+1656|16|Time Trial|Contra-relógio
+1673|16|2 Player Battle|2 jogadores
+1690|16|Time Trial|Contra-relógio
+1707|13|Hi-res Arcade|Arcade HD
+1721|9|Hi-res GT|GT alta
+1731|9|Results|Resultado
+1741|23|New Record!|Novo recorde!
+1765|21|Enter Your Name|Digite seu nome
+1787|12|Total Time|Tempo total
+1800|16|Lap Time|Tempo volta
+1817|6|Lap|Volta
+1824|9|Cancel|Cancelar
+1834|15|New Record!|Novo recorde!
+1850|23|Player 1 WINS!|Jogador 1 VENCEU!
+1874|23|Player 2 WINS!|Jogador 2 VENCEU!
+1898|13|Draw|Empate
+1912|27|Bonus Item Acquired!|Ganhou um prêmio!
+1940|8|Start|Correr
+1949|18|Try Again|Tentar de novo
+1968|18|Change Car|Trocar carro
+1987|17|Change Course|Trocar pista
+2005|7|Records|Recorde
+2013|11|Records ...|Recordes...
+2025|13|Replay|Replay
+2039|25|Save Replay ...|Salvar replay...
+2065|35|Load Ghost Replay ...|Carregar fantasma...
+2101|7|Exit|Sair
+2109|24|Starting Line-up ...|Grid de largada...
+2134|16|Starting Line-up|Grid de largada
+2151|8|Car|Carro
+2160|17|- No Entry -|- Vazio -
+2178|9|Continue|Continuar
+2188|13|You Are The|Você é o
+2202|22|Series Champion!|Campeão da série!
+2225|23|GOLD PRIZE!|PRÊMIO OURO!
+2249|25|SILVER PRIZE!|PRÊMIO PRATA!
+2275|26|BRONZE PRIZE!|PRÊMIO BRONZE!
+2302|13|FAILED|REPROVADO
+2316|24|Press Any Button|Aperte um botão
+2341|23|Congratulations!|Parabéns!
+2365|25|B License Acquired!|Carteira B obtida!
+2391|25|A License Acquired!|Carteira A obtida!
+2417|25|IA License Acquired!|Carteira IA obtida!
+2443|19|Try Session   |Sessão treino
+2463|2|%d|
+2466|11|Session %d|Sessão %d
+2478|27|You Have a New Car!|Você ganhou um carro!
+2506|30|Check Your Garage|Veja na sua garagem
+2537|23|Bonus Credits|Créditos bônus
+2561|14|Total Credits|Créditos total
+2576|16|Pole Position|Pole position
+2593|20|You Win!!|Você venceu!!
+2614|2|Cr|
+2617|27|Championship Bonus|Bônus do campeonato
+2645|18|0-400m Challenge|Desafio 0-400m
+2664|19|0-1000m Challenge|Desafio 0-1000m
+2684|26|Max Speed Challenge|Desafio vel. máxima
+2711|20|0-400m Records|Recordes 0-400m
+2732|21|0-1000m Records|Recordes 0-1000m
+2754|29|Max Speed Records|Recordes vel. máxima
+2784|6|Time|Tempo
+2791|10|Ranking|Ranking
+2802|21|Max Speed|Vel. máxima
+2824|24|Out of Rankings|Fora do ranking
+2849|4|%dth|%dº
+2854|6|%dmph|
+2861|13|Championship|Campeonato
+2875|19|Next Session|Próxima sessão
+2895|12|Transmission|Câmbio
+2908|2|AT|
+2911|2|MT|
+2914|20|CHANGE PARTS|TROCAR PEÇAS
+2935|18|PARTS SETTINGS|AJUSTE PEÇAS
+2954|27|Start Qualify?|Iniciar classificação?
+2982|21|Start Race?|Iniciar corrida?
+3004|3|Yes|Sim
+3008|4|No|Não
+3013|27|Skip Qualify?|Pular classificação?
+3041|23|Exit Championship?|Sair do campeonato?
+3065|5|FR|
+3071|5|FF|
+3077|3|4WD|
+3081|6|MR|
+3088|13|RR|
+3102|2|HP|
+3105|2|lb|
+3108|7|%dpts|
+3116|3|RPM|
+3120|4|mph|
+3125|5|%drpm|
+3131|8|*1000rpm|
+3140|5|lb-ft|
+3146|6|lb-ft/|
+3153|3|HP/|
+3157|15|Max Power|Potência máx.
+3173|15|Max Torque|Torque máx.
+3189|2|R1|
+3192|2|L1|
+3195|1|R|
+3197|1|L|
+3199|17|%d/%d Free|%d/%d livres
+3217|29|Car Settings..|Ajustes do carro..
+3247|17|Test Run|Teste livre
+3265|25|Start Qualify|Iniciar classificação
+3291|19|Start Race|Iniciar corrida
+3311|20|End Race|Encerrar corrida
+3332|20|Entry List..|Inscritos..
+3353|27|Starting Line-up...|Grid de largada...
+3381|17|Settings...|Ajustes...
+3399|24|Change Parts...|Trocar peças...
+3424|27|Save Settings...|Salvar ajustes...
+3452|27|Load Settings...|Carregar ajustes...
+3480|8|Return|Voltar
+3489|11|SUSPENSION|SUSPENSÃO
+3501|6|ENGINE|MOTOR
+3508|13|AERODYNAMICS|AERODINÂMICA
+3522|15|DRIVETRAIN|TRANSMISSÃO
+3538|11|ASPIRATION|ASPIRAÇÃO
+3550|9|Front|Dianteira
+3560|10|Rear|Traseira
+3571|13|Balance|Equilíbrio
+3585|12|Spring Rate|Molas
+3598|16|Ride Height|Altura
+3615|14|Damper|Amortecedor
+3630|14|Stabilizer|Estabilizador
+3645|11|Camber|Cambagem
+3657|7|Brakes|Freios
+3665|14|Turbo Boost|Pressão turbo
+3680|17|Gear Ratio|Relação marchas
+3698|14|Downforce|Downforce
+3713|14|cd|
+3728|16|Tires|Pneus
+3745|7|Wheels|Rodas
+3753|15|Brake Type|Tipo de freio
+3769|18|Brake Controller|Controle de freio
+3788|17|Suspension Type|Tipo suspensão
+3806|10|Computer|Central
+3817|14|Turbine Type|Tipo de turbo
+3832|15|NA Tuning|Preparação NA
+3848|23|Aerodynamic Parts|Peças aerodinâmicas
+3872|14|Gear Type|Tipo câmbio
+3887|14|Flywheel|Volante
+3902|9|Clutch|Embreagem
+3912|15|Drive Shaft|Cardã
+3928|19|Muffler, Air Filter|Escape, filtro ar
+3948|19|Intercooler|Intercooler
+3968|3|1st|
+3972|3|2nd|
+3976|3|3rd|
+3980|3|4th|
+3984|3|5th|
+3988|3|6th|
+3992|3|7th|
+3996|6|Final|Final
+4003|9|Boost|Pressão
+4013|19|Front Stabilizer|Estabiliz. diant.
+4033|19|Rear Stabilizer|Estabilizador tras.
+4053|7|Normal|Normal
+4061|5|F:%s|
+4067|5|R:%s|
+4073|16|Semi-R : H H|
+4090|16|Semi-R : S H|
+4107|16|Semi-R : H S|
+4124|16|Semi-R : S S|
+4141|15|Racing : H H|
+4157|15|Racing : S H|
+4173|15|Racing : H S|
+4189|15|Racing : S S|
+4205|12|Racing|Corrida
+4218|9|Sports|Esportivo
+4228|12|Semi Racing|Semi-corrida
+4241|14|Racing Support|Apoio corrida
+4256|7|Soft|Macio
+4264|6|Medium|Médio
+4271|4|Hard|Duro
+4276|17|Tuned ROM|ROM preparada
+4294|9|Spec 1|
+4304|9|Spec 2|
+4314|9|Spec 3|
+4324|9|Spec 4|
+4334|7|Stage 1|Nível 1
+4342|7|Stage 2|Nível 2
+4350|7|Stage 3|Nível 3
+4358|11|Close|Curto
+4370|17|Super Close|Super curto
+4388|7|Single|Simples
+4396|7|Twin|Duplo
+4404|8|Triple|Triplo
+4413|11|Carbon|Carbono
+4425|18|Save Game|Salvar jogo
+4444|16|Load Game|Carregar jogo
+4461|19|- New File -|- Novo arquivo -
+4481|11|- Exit -|- Sair -
+4493|7|- Ok -|
+4501|19|Time Trial|Contra-relógio
+4521|5|0-400|
+4527|6|0-1000|
+4534|21|MAX SPEED|VEL. MÁXIMA
+4556|13|CHAMPIONSHIP|CAMPEONATO
+4570|18|TEST COURSE|PISTA DE TESTE
+4589|8|LICENSE|CARTEIRA
+4598|13|LICENSE B-%d|CARTEIRA B-%d
+4612|13|LICENSE A-%d|CARTEIRA A-%d
+4626|14|LICENSE IA-%d|CARTEIRA IA-%d
+4641|36|Settings not for this Car|Ajustes de outro carro
+4678|27|Missing Parts|Faltam peças
+4706|19|Load|Carregar
+4726|14|Overwrite|Sobrepor
+4741|7|Cancel|Cancela
+4749|19|New File|Novo arquivo
+4769|9|Execute|Executar
+4779|9|Delete|Apagar
+4789|14|Change Name|Trocar nome
+4804|33|Not Enough Empty Blocks|Blocos livres insuficientes
+4838|17|Play|Assistir
+4856|38|Incorrect Course/Game Mode|Pista ou modo de jogo errado
+4895|26|Create Replay Data|Criar dados de replay
+4922|33|Choose Number of Blocks|Escolha o nº de blocos
+4956|30|Press L1+R1 for Delete Mode|L1+R1 para apagar
+4987|27|Press L+R for Delete Mode|L+R para apagar
+5015|25|need %d sector|
+5041|38|%d files  %d/%d sector free|
+5080|7|sector|setor
+5088|6|No.%d|
+5095|17|SPOT RACE|
+5113|11|SUNDAY CUP|
+5125|12|CLUBMAN CUP|
+5138|7|GT CUP|
+5146|9|GT-I CUP|
+5156|15|NORMAL CAR|CARRO NORMAL
+5172|20|TUNED CAR|CARRO PREPARADO
+5193|13|LIGHT WEIGHT|LEVES
+5207|7|FF CUP|
+5215|7|FR CUP|
+5223|9|4WD CUP|
+5233|9|MEGA CUP|
+5243|19|JP vs US|
+5263|18|JP vs UK|
+5282|13|US vs UK|
+5296|15|G-VALLEY 300|
+5312|13|ALL NIGHT I|
+5326|14|ALL NIGHT II|
+5341|8|Ghost|Fantasma

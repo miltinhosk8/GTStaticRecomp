@@ -1,0 +1,63 @@
+# bloco 0: posição | espaço (letras) | inglês | português
+0|10|0 - 1000m|
+11|9|0 - 400m|
+21|6|0-1000|
+28|5|0-400|
+34|17|2P BATTLE|2 JOGADORES
+52|6|ARCADE|ARCADE
+59|13|AT|
+73|13|CHAMPIONSHIP|CAMPEONATO
+87|19|Changing Tires|Trocando pneus
+107|9|Continue|Continuar
+117|13|Fastest Lap|Melhor volta
+131|6|Finals|Final
+138|16|Finals Results|Resultado final
+155|7|Finish|Chegada
+163|19|Rev Up!|Acelere!
+183|13|End|Fim
+197|15|Exit|Sair
+213|14|Ghost|Fantasma
+228|10|GO!|VAI!
+239|12|GRAN TURISMO|
+252|23|GRAN TURISMO FOUNDATION|
+276|9|Goal Time|Chegada
+286|6|Lap|Volta
+293|16|Lap Time|Tempo volta
+310|8|License|Carteira
+319|20|License Test|Teste de carteira
+340|20|Loading...|Carregando...
+361|9|MT|
+371|15|Max %dmph|Máx %dmph
+387|21|Max Speed|Vel. máxima
+409|9|NEXT|PRÓXIMO
+419|10|Pit in|Box
+430|5|PTS|PTS
+436|22|Point Ranking|Pontuação
+459|24|Press Any Button|Aperte um botão
+484|14|Qualify|Classificação
+499|9|Ready...|Pronto...
+509|7|Replay|Replay
+517|9|Results|Resultado
+527|11|Running...|Correndo...
+539|14|SINGLE RACE|CORRIDA
+554|26|Skip qualify|Pular classificação
+581|8|START|LARGADA
+590|16|Start finals|Correr a final
+607|21|Start qualify|Iniciar classificação
+629|8|Session|Sessão
+638|18|TIME TRIAL|CONTRA-RELÓGIO
+657|22|Test Results|Resultado do teste
+680|17|Test Run|Teste livre
+698|18|Time Trial|Contra-relógio
+717|13|Total Record|Recorde total
+731|12|Total Time|Tempo total
+744|9|Winner|Vencedor
+754|19|Wrong Way|Contramão
+774|14|Fail|Reprovado
+789|16|Pass|Aprovado
+806|4|1st.|1º
+811|4|2nd.|2º
+816|4|3rd.|3º
+821|4|4th.|4º
+826|4|5th.|5º
+831|4|6th.|6º

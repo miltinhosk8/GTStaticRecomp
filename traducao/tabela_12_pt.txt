@@ -1,0 +1,150 @@
+# bloco 12: posição | espaço (letras) | inglês | português
+0|28|Engine Balance Adjustment|Balanceamento do motor
+29|23|Brake Controller|Controle de freio
+53|33|Displacement Increase|Aumento de cilindrada
+87|28|Intake/Exhaust Port Polish|Polimento de dutos
+116|27|Checking Memory Card...|Verificando memory card...
+144|10|Day %4d|Dia %4d
+155|4|P.P.|
+160|4|1st.|1º
+165|4|2nd.|2º
+170|4|3rd.|3º
+175|4|4th.|4º
+180|4|5th.|5º
+185|4|6th.|6º
+190|27|CHAMPIONSHIP INFO|INFO DO CAMPEONATO
+218|16|- Courses -|- Pistas -
+235|21|- P.P. Bonus -|- Bônus P.P. -
+257|21|- Champion Bonus -|- Bônus campeão -
+279|19|- Race Bonus -|- Bônus corrida -
+299|7|Brakes|Freios
+307|14|NA Tuning|Preparação NA
+322|9|Clutch|Embreagem
+332|12|Transmission|Câmbio
+345|14|Flywheel|Volante
+360|14|Turbines|Turbinas
+375|17|Suspension|Suspensão
+393|16|Stabilizers|Estabilizadores
+410|9|Front|Dianteira
+420|10|Rear|Traseira
+431|10|Tires|Pneus
+442|9|LENGTH|COMPRIM.
+452|9|WIDTH|LARGURA
+462|7|HEIGHT|ALTURA
+470|14|TREAD.F|BITOLA D.
+485|16|TREAD.R|BITOLA T.
+502|11|WHEELBASE|ENTRE-EIXOS
+514|11|CURB WEIGHT|PESO
+526|9|POWER|POTÊNCIA
+536|13|TORQUE|TORQUE
+550|16|FRONT SUSPENSION|SUSPENSÃO DIANT.
+567|16|REAR SUSPENSION|SUSPENSÃO TRAS.
+584|13|FRONT TIRE|PNEU DIANT.
+598|13|REAR TIRE|PNEU TRAS.
+612|12|DISPLACEMENT|CILINDRADA
+625|13|ENGINE TYPE|TIPO MOTOR
+639|12|ASPIRATION|ASPIRAÇÃO
+652|5|FR|
+658|5|FF|
+664|3|4WD|
+668|10|MR|
+679|15|RR|
+695|7|PRICE:|PREÇO:
+703|10|DRIVETRAIN|TRAÇÃO
+714|20|Memory Card 1|Memory card 1
+735|20|Memory Card 2|Memory card 2
+756|21|Complete|Concluído
+778|22|Incomplete|Incompleto
+801|20|Select Gear|Escolha o câmbio
+822|21|Selection Complete|Escolha concluída
+844|18|One Moment...|Um momento...
+863|27|Select Course|Escolha a pista
+891|29|Checking Memory Card...|Verificando memory card...
+921|34|Cannot Find Memory Card|Memory card não encontrado
+956|36|Failed in Accessing Memory Card|Falha ao acessar o memory card
+993|33|Memory Card is Unformatted|Memory card não formatado
+1027|30|Loading Game Data...|Carregando jogo...
+1058|27|Cannot Find Game Data...|Jogo salvo não encontrado
+1086|40|Could Not Load Game Data...|Não foi possível carregar o jogo...
+1127|27|Game Data is Corrupt|Jogo salvo corrompido
+1155|37|Try Loading from Another Memory Card?|Tentar outro memory card?
+1193|40|No Cars in Garage|Nenhum carro na garagem
+1234|3|YES|SIM
+1238|7|EXIT|SAIR
+1246|8|START|LARGADA
+1255|12|AT|
+1268|8|MT|
+1277|10|None|Nenhum
+1288|18|Strut|Strut
+1307|22|Trailing Twist Beam|Eixo de torção
+1330|21|Double Wishbone|Duplo A
+1352|16|Multilink|Multibraço
+1369|23|Parallel-link Strut|Strut paralelo
+1393|22|Multilink Beam|Eixo multibraço
+1416|19|MacPherson Strut|McPherson
+1436|21|Semi Trailing Arm|Semi-arrastado
+1458|17|Torque Arm|Braço de torque
+1476|7|Normal|Normal
+1484|5|Turbo|
+1490|24|Mechanical|Mecânico
+1515|2|V6|
+1518|2|V8|
+1521|3|V10|
+1525|2|L4|
+1528|2|L6|
+1531|8|RE|
+1540|6|Boxer4|
+1547|6|Boxer6|
+1554|4|SOHC|
+1559|4|DOHC|
+1564|3|OHV|
+1568|16|Rotary|Rotativo
+1585|12|Racing|Corrida
+1598|25|Street Flywheel|Volante de rua
+1624|33|Semi-Racing Flywheel|Volante semi-corrida
+1658|41|Ultra-light Racing Flywheel|Volante ultraleve de corrida
+1700|7|Single|Simples
+1708|7|Twin|Duplo
+1716|9|Triple|Triplo
+1726|15|Drive Shaft|Cardã
+1742|11|Carbon|Carbono
+1754|19|Muffler,Air cleaner|Escape, filtro ar
+1774|9|Sports|Esportivo
+1784|12|Semi Racing|Semi-corrida
+1797|12|Racing|Corrida
+1810|44|Intercooler|Intercooler
+1855|29|High Capacity Intercooler|Intercooler grande
+1885|17|ROM Tuning|Chip (ROM)
+1903|19|Front Stabilizer|Estabiliz. diant.
+1923|19|Rear Stabilizer|Estabilizador tras.
+1943|7|Soft|Macio
+1951|6|Medium|Médio
+1958|4|Hard|Duro
+1963|14|NA Tuning|Preparação NA
+1978|7|Stage 1|Nível 1
+1986|8|Stage 2|Nível 2
+1995|9|Stage 3|Nível 3
+2005|9|Spec 1|
+2015|9|Spec 2|
+2025|9|Spec 3|
+2035|9|Spec 4|
+2045|26|Weight Reduction Stage 1|Redução de peso 1
+2072|26|Weight Reduction Stage 2|Redução de peso 2
+2099|26|Weight Reduction Stage 3|Redução de peso 3
+2126|14|Gear Type|Tipo câmbio
+2141|11|Close|Curto
+2153|17|Super Close|Super curto
+2171|14|Racing Support|Apoio corrida
+2186|25|Racing Modify|Modificação corrida
+2212|17|Suspension|Suspensão
+2230|17|Semi-R : S S|
+2248|17|Semi-R : H S|
+2266|17|Semi-R : S H|
+2284|17|Semi-R : H H|
+2302|15|Racing : S S|
+2318|15|Racing : H S|
+2334|15|Racing : S H|
+2350|15|Racing : H H|
+2366|10|Purchased|Comprado
+2377|12|?? ???? ????|
+2390|2|HP|

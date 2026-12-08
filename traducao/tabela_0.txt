@@ -1,0 +1,63 @@
+# bloco 0: posição | espaço (letras) | inglês | português
+0|10|0 - 1000m|
+11|9|0 - 400m|
+21|6|0-1000|
+28|5|0-400|
+34|17|2P BATTLE|
+52|6|ARCADE|
+59|13|AT|
+73|13|CHAMPIONSHIP|
+87|19|Changing Tires|
+107|9|Continue|
+117|13|Fastest Lap|
+131|6|Finals|
+138|16|Finals Results|
+155|7|Finish|
+163|19|Rev Up!|
+183|13|End|
+197|15|Exit|
+213|14|Ghost|
+228|10|GO!|
+239|12|GRAN TURISMO|
+252|23|GRAN TURISMO FOUNDATION|
+276|9|Goal Time|
+286|6|Lap|
+293|16|Lap Time|
+310|8|License|
+319|20|License Test|
+340|20|Loading...|
+361|9|MT|
+371|15|Max %dmph|
+387|21|Max Speed|
+409|9|NEXT|
+419|10|Pit in|
+430|5|PTS|
+436|22|Point Ranking|
+459|24|Press Any Button|
+484|14|Qualify|
+499|9|Ready...|
+509|7|Replay|
+517|9|Results|
+527|11|Running...|
+539|14|SINGLE RACE|
+554|26|Skip qualify|
+581|8|START|
+590|16|Start finals|
+607|21|Start qualify|
+629|8|Session|
+638|18|TIME TRIAL|
+657|22|Test Results|
+680|17|Test Run|
+698|18|Time Trial|
+717|13|Total Record|
+731|12|Total Time|
+744|9|Winner|
+754|19|Wrong Way|
+774|14|Fail|
+789|16|Pass|
+806|4|1st.|
+811|4|2nd.|
+816|4|3rd.|
+821|4|4th.|
+826|4|5th.|
+831|4|6th.|

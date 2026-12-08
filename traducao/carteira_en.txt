@@ -1,0 +1,147 @@
+# Textos da carteira (bloco 18 do MESSAGES.DAT). Traduza cada linha; a 1ª de cada
+# mensagem é o título, as outras são parágrafos. Não apague as linhas "###".
+
+### 01
+Starting and stopping 1
+Accelerate away from the starting point and come to a complete stop within the goal area situated 1,000 meters away. You will fail the test if you exceed the goal area, or if you exceed the time limit.
+The test car is a Mazda Demio.
+The time limit is 36 seconds.
+
+### 02
+Starting and stopping 2
+Accelerate away from the starting point and come to a complete stop within the goal area situated 1,000 meters away. The car in this test is more powerful than in the previous test, so you will have to start applying your brakes earlier.
+The test car is a Mitsubishi GTO.
+The time limit is 27 seconds.
+
+### 03
+Basics of cornering 1
+Accelerate away from the starting point down the straightaway, turn on the first corner and then go through the finishing gate on top of the hill. Try and keep a smooth racing line. You will fail immediately if you leave the track.
+The test car is a Honda del Sol.
+The time limit is 30 seconds.
+
+### 04
+Basics of cornering 2
+Accelerate away from the starting point down the straightaway, turn on the first corner and then go through the finishing gate on top of the hill. Try and keep a smooth racing line. You will fail immediately if you leave the track.
+The test car is a Nissan Silvia.
+The time limit is 26 seconds.
+
+### 05
+Basics of cornering 3
+Accelerate away from the starting point down the straightaway, turn on the first corner and then go through the finishing gate on top of the hill. Try and keep a smooth racing line. You will fail immediately if you leave the track.
+The test car is a Mitsubishi GTO.
+The time limit is 25 seconds.
+
+### 06
+Basics of multiple cornering 1
+Accelerate away from the starting point, go around the S-bend while maintaining a smooth racing line and go through the finishing gate. You will fail immediately if you leave the track.
+The test car is a Mitsubishi FTO.
+The time limit is 28 seconds.
+
+### 07
+Basics of multiple cornering 2
+Accelerate away from the starting point, go around the S-bend while maintaining a smooth racing line and go through the finishing gate. You will fail immediately if you leave the track.
+The test car is a Nissan Silvia.
+The time limit is 27 seconds.
+
+### 08
+B-Class License final test
+This is a time trial on the full course of High Speed Ring. Start from the start/finish line and complete one lap of the course.
+The test car is a Mazda Eunos Roadster.
+The time limit is one minute 22 seconds.
+
+### 09
+Practical cornering 1
+Accelerate away from the starting point, turn on the first corner and go through the finishing gate. Watch out as the straightaway is longer than the previous tests, and you will be entering the corner at a higher speed.
+The test car is a Toyota Supra RZ.
+The time limit is 34 seconds.
+
+### 10
+Practical cornering 2
+Accelerate away from the starting point, turn on the first corner to the right and go through the finishing gate. Watch out as the straightaway is longer than the previous tests, and you will be entering the corner at a higher speed.
+The test car is a Toyota Supra RZ.
+The time limit is 26 seconds.
+
+### 11
+Practical cornering 3
+Accelerate away from the starting point, and turn on the first tight corner to the right. Be careful going around the corner as the car will swerve to the left on braking, making it unstable.
+The test car is a Mazda RX-7.
+The time limit is 44 seconds.
+
+### 12
+Handling multiple corners 1
+Go efficiently around a complex series of multiple corners. The aim is to raise the overall average speed of all sections, without any unnecessary slowing down.
+The test car is a Nissan Skyline GT-R.
+The time limit is 39 seconds.
+
+### 13
+Handling multiple corners 2
+This is a test of several high-speed S-bend corners followed by a sharp left turn. The aim is to raise your exit speed as you come out of the last corner. You will receive large time penalties if you touch the walls.
+The test car is a Honda Prelude.
+The time limit is 32 seconds.
+
+### 14
+Handling multiple corners 3
+Take the multiple corners which come after the track's high speed sections. Be careful at the first tight turn to the right, as the car will swerve to the left and slow down, making it unstable. It is also important to keep a good racing line.
+The test car is a Toyota MR2.
+The time limit is 27 seconds.
+
+### 15
+Advanced techniques
+Do five laps of this small specially built course, which has a lap length of 100 meters. You will need to use low-speed sidebraking techniques and be able to change direction quickly without spinning.
+The test car is a Subaru Impreza.
+The time limit is 33 seconds.
+
+### 16
+A-Class License final test
+Turn on the first right-handed corner, followed by a high-speed section and a right-handed hairpin bend. This is a difficult test which requires you to take two tight corners at high speed.
+The test car is a Toyota Supra RZ.
+The time limit is one minute and 8 seconds.
+
+### 17
+High Speed Ring time trial
+Your lap time from the start/finish line will be measured. Since this is a time trial on a full course, all the driving techniques you have learned are required.
+The test car is a TVR Griffith.
+The time limit is one minute 7 seconds.
+
+### 18
+SS Route 5 time trial
+Your lap time from the start/finish line will be measured. Since this is a time trial on a full course, all the driving techniques you have learned are required.
+The test car is a Dodge Viper.
+The time limit is one minute 30 seconds.
+
+### 19
+Grand Valley time trial
+Your lap time from the start/finish line will be measured. Since this is a time trial on a full course, all the driving techniques you have learned are required.
+The test car is a TVR Griffith.
+The time limit is two minutes 3 seconds.
+
+### 20
+Deep Forest time trial
+Your lap time from the start/finish line will be measured. Since this is a time trial on a full course, all the driving techniques you have learned are required.
+The test car is a Dodge Viper.
+The time limit is one minute 24 seconds.
+
+### 21
+Autumn Ring time trial
+Your lap time from the start/finish line will be measured. Since this is a time trial on a full course, all the driving techniques you have learned are required.
+The test car is a TVR Griffith.
+The time limit is one minute 24 seconds.
+
+### 22
+Trial Mountain time trial
+Your lap time from the start/finish line will be measured. Since this is a time trial on a full course, all the driving techniques you have learned are required.
+The test car is a Dodge Viper.
+The time limit is one minute 33 seconds.
+
+### 23
+SS Route 11 time trial
+Your lap time from the start/finish line will be measured. This is a long and complicated course. Study the course and try to achieve the lowest possible time.
+The test car is a TVR Griffith.
+The time limit is two minutes 14 seconds.
+
+### 24
+IA-Class License final test
+Your lap time from the start/finish line will be measured. This is the Grand Valley course done backwards, so there is a series of unfamiliar corners. Try to keep a smooth racing line without losing speed.
+The test car is a Dodge Viper.
+The time limit is one minute 59 seconds.
+

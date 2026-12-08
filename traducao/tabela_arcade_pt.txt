@@ -1,0 +1,150 @@
+# ARCADE.DAT entrada 91 / ARCADE2.DAT entrada 10: posição | espaço | inglês | português
+0|8|1.926mi|
+9|8|2.473mi|
+18|8|1.880mi|
+27|8|1.532mi|
+36|8|1.833mi|
+45|8|2.225mi|
+54|8|2.346mi|
+63|8|3.082mi|
+72|8|1.532mi|
+81|8|2.346mi|
+90|8|3.041mi|
+99|13|Demonstration|Demonstração
+113|17|Demonstration ...|Demonstração ...
+131|18|Load Replay|Carregar replay
+150|24|Edit Replay Title|Editar título do replay
+175|20|Delete Replay|Apagar replay
+196|21|Load Replay ...|Carregar replay ...
+218|31|Edit Replay Title ...|Editar título do replay ...
+250|23|Delete Replay ...|Apagar replay ...
+274|19|Watch Replays|Ver replays
+294|29|Change Replay Data Names|Mudar nomes dos replays
+324|29|Delete Replay Data|Apagar dados de replay
+354|6|End|Fim
+361|22|Play Demo Replay|Ver replay demo
+384|15|Arcade Mode|Modo Arcade
+400|15|Manufacturer|Fabricante
+416|17|Car|Carro
+434|16|Course|Pista
+451|21|Acquired Items|Itens obtidos
+473|19|Starting Line-up|Grid de largada
+493|14|Replay Theater|Replays
+508|8|Options|Opções
+517|14|Bonus Items|Itens bônus
+532|6|Class|Classe
+539|13|Max Speed|Vel. máxima
+553|12|Acceleration|Aceleração
+566|11|Handling|Controle
+578|16|Driving Style|Estilo
+595|9|Drift|Drift
+605|8|Standard|Normal
+614|14|Transmission|Câmbio
+629|12|AT|AT
+642|8|MT|MT
+651|21|Change Color|Mudar cor
+673|12|GRAND VALLEY|
+686|27|GRAND VALLEY -East Section-|
+714|19|GRAND VALLEY -East-|
+734|11|AUTUMN RING|
+746|22|SPECIAL STAGE ROUTE 11|
+769|21|SPECIAL STAGE ROUTE 5|
+791|21|CLUBMAN STAGE ROUTE 5|
+813|16|SPECIAL STAGE R5|
+830|16|CLUBMAN STAGE R5|
+847|15|HIGH SPEED RING|
+863|11|DEEP FOREST|
+875|14|TRIAL MOUNTAIN|
+890|13|TOTAL RECORD|RECORDE TOTAL
+904|13|FASTEST LAP|MELHOR VOLTA
+918|15|PLAYER 1|JOGADOR 1
+934|15|PLAYER 2|JOGADOR 2
+950|21|No Records|Sem recordes
+972|11|HONDA/ACURA|
+984|6|SUBARU|
+991|6|TOYOTA|
+998|6|NISSAN|
+1005|5|MAZDA|
+1011|10|MITSUBISHI|
+1022|12|ASTON MARTIN|
+1035|9|CHEVROLET|
+1045|8|CHRYSLER|
+1054|3|TVR|
+1058|14|Configuration|Configuração
+1073|16|Configuration 1|Configuração 1
+1090|18|Car Status|Carro
+1109|15|Tire Damage|Desgaste pneu
+1125|7|Laps|Voltas
+1133|8|Handicap|Handicap
+1142|22|Music/Sound Effects|Música/Efeitos
+1165|7|Music|Música
+1173|12|SE|Efeitos
+1186|10|Dual Shock|Dual Shock
+1197|10|Vibration|Vibração
+1208|16|Configuration 2|Configuração 2
+1225|16|View Status|Visão
+1242|16|View Position|Posição câmera
+1259|18|Chase View|Câmera externa
+1278|14|Course Map|Mapa pista
+1293|15|View Angle|Ângulo
+1309|6|Wide|Aberto
+1316|7|Narrow|Fechado
+1324|7|Normal|Normal
+1332|7|Normal|Normal
+1340|9|Tight|Justa
+1350|8|Loose|Solta
+1359|13|Chase 1|Externa 1
+1373|13|Chase 2|Externa 2
+1387|7|None|Nenhum
+1395|7|None|Nenhum
+1403|6|Slow|Lento
+1410|6|Fast|Rápido
+1417|7|Low|Baixo
+1425|4|High|Alto
+1430|9|Driver|Piloto
+1440|14|Change Views|Mudar câmera
+1455|49|Hold Down START When Assigning D-pad|Segure START para configurar o direcional
+1505|14|Default|Padrão
+1520|4|1P|
+1525|4|2P|
+1530|8|Digital|Digital
+1539|30|Check Key Response|Testar botões
+1570|7|Center|Centro
+1578|13|Idle Position|Posição solta
+1592|4|Min|Mín
+1597|4|Max|Máx
+1602|9|Steering|Direção
+1612|16|Rear View|Retrovisor
+1629|14|Reverse|Ré
+1644|18|Emergency Brake|Freio de mão
+1663|14|Shift Up|Subir marcha
+1678|14|Shift Down|Descer marcha
+1693|17|Configuration 3|Configuração 3
+1711|22|Analog Setting 1P|Analógico 1P
+1734|22|Analog Setting 2P|Analógico 2P
+1757|48|Push R BUTTON to Set Position|Aperte o botão R para marcar a posição
+1806|14|N/A|N/D
+1821|35|Turn Wheel to Far Right and Press R|Vire tudo à direita e aperte R
+1857|37|Turn Wheel to Far Left and Press R|Vire tudo à esquerda e aperte R
+1895|35|Determine the Center of Steering|Defina o centro da direção
+1931|44|Determine the Idle Position of Steering|Defina a posição solta da direção
+1976|46|Determine the Max Position of Steering|Defina a posição máxima da direção
+2023|44|Determine the Idle Position of Acceleration|Defina a posição solta do acelerador
+2068|47|Determine the Max Position of Acceleration|Defina a posição máxima do acelerador
+2116|38|Determine the Idle Position of Braking|Defina a posição solta do freio
+2155|49|Determine the Max Position of Braking|Defina a posição máxima do freio
+2205|9|Exit|Sair
+2215|1|?|
+2217|24|Ending Movie|Vídeo final
+2242|19|Hi-res GT|
+2262|36|Press Cancel Button|Aperte o botão de cancelar
+2299|8|1 LAP|1 VOLTA
+2308|9|2 LAPS|2 VOLTAS
+2318|9|3 LAPS|3 VOLTAS
+2328|9|5 LAPS|5 VOLTAS
+2338|9|7 LAPS|7 VOLTAS
+2348|10|10 LAPS|10 VOLTAS
+2359|10|15 LAPS|15 VOLTAS
+2370|10|20 LAPS|20 VOLTAS
+2381|10|30 LAPS|30 VOLTAS
+2392|7|FREE|LIVRE
