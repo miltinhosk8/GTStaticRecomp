@@ -1,4 +1,6 @@
+﻿#include <algorithm>
 // CD-ROM controller (command/response protocol, sector streaming, XA-ADPCM) and disc image.
+#include <cstdio>
 #include <cstring>
 #include <deque>
 #include <string>
@@ -12,6 +14,7 @@ namespace psx {
 // ---- disc image -------------------------------------------------------------------------
 static FILE* g_bin = nullptr;
 static int g_disc_sectors = 0;
+int g_cd_run_start = -1, g_cd_last_lba = -1;
 
 bool cd_open(const std::string& path) {
     std::string bin = path;
@@ -41,13 +44,60 @@ bool cd_open(const std::string& path) {
     return true;
 }
 
+// Files of the disc replaced by translated versions: traducao/disco/<NAME> (same name as on the
+// disc, e.g. MESSAGES.DAT); its position comes from data/disc.json ("NAME": [lba, size]). Each
+// 2048-byte sector of the file is served in place of the disc's (the file keeps its size on the
+// disc: a translation must fit in the original sectors).
+struct DiscOverride { int lba, sectors; std::vector<uint8_t> data; };
+static std::vector<DiscOverride> g_overrides;
+static bool g_overrides_loaded = false;
+static bool g_english = false;
+bool cd_english() { return g_english; }
+void cd_set_english(bool en) { g_english = en; }
+static void load_overrides() {
+    g_overrides_loaded = true;
+    FILE* j = fopen("data/disc.json", "rb");
+    if (!j) return;
+    std::string js;
+    char buf[4096];
+    size_t n;
+    while ((n = fread(buf, 1, sizeof buf, j)) > 0) js.append(buf, n);
+    fclose(j);
+    size_t p = 0;
+    while ((p = js.find('"', p)) != std::string::npos) {
+        size_t q = js.find('"', p + 1);
+        if (q == std::string::npos) break;
+        std::string name = js.substr(p + 1, q - p - 1);
+        int lba = 0, size = 0;
+        if (sscanf(js.c_str() + q + 1, " : [ %d , %d ]", &lba, &size) == 2) {
+            std::string path = "traducao/disco/" + name;
+            if (FILE* f = fopen(path.c_str(), "rb")) {
+                DiscOverride o;
+                o.lba = lba;
+                o.sectors = (size + 2047) / 2048;
+                o.data.assign((size_t)o.sectors * 2048, 0);
+                size_t got = fread(o.data.data(), 1, o.data.size(), f);
+                fclose(f);
+                LOGI("disc: %s replaced by %s (%zu bytes)", name.c_str(), path.c_str(), got);
+                g_overrides.push_back(std::move(o));
+            }
+        }
+        p = q + 1;
+    }
+}
+
 bool cd_read_sector_raw(int lba, uint8_t* out) {
     if (!g_bin || lba < 0 || lba >= g_disc_sectors) {
         memset(out, 0, 2352);
         return false;
     }
     fseek(g_bin, (long)lba * 2352, SEEK_SET);
-    return fread(out, 1, 2352, g_bin) == 2352;
+    bool ok = fread(out, 1, 2352, g_bin) == 2352;
+    if (!g_overrides_loaded) load_overrides();
+    if (!g_english)
+    for (auto& o : g_overrides)
+        if (lba >= o.lba && lba < o.lba + o.sectors) memcpy(out + 24, o.data.data() + (size_t)(lba - o.lba) * 2048, 2048);
+    return ok;
 }
 
 static bool read_data(int lba, uint8_t* out2048) {
@@ -258,6 +308,9 @@ static void ev_read(int64_t t) {
             if (it->has_sector) { queue.erase(it); break; }
     }
     LOGD("CD sector %d read (%02x:%02x:%02x)", cur_lba - 1, raw[12], raw[13], raw[14]);
+    // texture catalog: remember the run of consecutive data sectors read most recently
+    if (cur_lba - 1 != g_cd_last_lba + 1) g_cd_run_start = cur_lba - 1;
+    g_cd_last_lba = cur_lba - 1;
     Pending p;
     p.type = 1;
     p.bytes = {cur_stat()};
@@ -521,3 +574,4 @@ void cd_state(StateIO& s) {
 }
 
 }  // namespace psx
+

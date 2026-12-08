@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(GTStaticRecomp C CXX)
+if(WIN32)
+  enable_language(RC)  # icons (runtime/gt.rc, launcher/launcher.rc)
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_C_STANDARD 11)
@@ -37,11 +40,21 @@ endif()
 # ---- runtime ----------------------------------------------------------------
 add_executable(gt
   runtime/main.cpp runtime/cpu.cpp runtime/hw.cpp runtime/bios.cpp runtime/gte.cpp
-  runtime/gpu.cpp runtime/spu.cpp runtime/cdrom.cpp runtime/sio.cpp runtime/mdec.cpp runtime/crash.cpp runtime/hooks.cpp runtime/pgxp.cpp runtime/state.cpp runtime/jmp.c)
+  runtime/gpu.cpp runtime/gpu_gl.cpp runtime/spu.cpp runtime/cdrom.cpp runtime/sio.cpp runtime/mdec.cpp runtime/crash.cpp runtime/hooks.cpp runtime/pgxp.cpp runtime/state.cpp runtime/jmp.c runtime/stb_impl.c runtime/screens.cpp runtime/gt.rc)
 target_include_directories(gt PRIVATE runtime)
 target_compile_options(gt PRIVATE -O2 -g -fwrapv -fno-strict-aliasing -Wall -Wno-unused-variable -Wno-unused-function)
 target_link_libraries(gt PRIVATE gt_gen SDL2::SDL2-static SDL2::SDL2main)
 if(MINGW)
   # no ASLR: save states contain the native stack, whose return addresses must stay valid
   target_link_options(gt PRIVATE -static -mwindows -Wl,--disable-dynamicbase)
+endif()
+
+# ---- launcher (Win32 + GDI+, no SDL) ------------------------------------------
+add_executable(gt_launcher WIN32 launcher/launcher.cpp launcher/launcher.rc)
+target_compile_options(gt_launcher PRIVATE -O2 -Wall -Wno-unused-variable)
+target_compile_definitions(gt_launcher PRIVATE UNICODE _UNICODE)
+target_link_libraries(gt_launcher PRIVATE gdiplus comdlg32 dwmapi shell32 ole32)
+set_target_properties(gt_launcher PROPERTIES OUTPUT_NAME "GT1Launcher")
+if(MINGW)
+  target_link_options(gt_launcher PRIVATE -static)
 endif()

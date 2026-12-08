@@ -1,3 +1,4 @@
+﻿#include <cstdlib>
 // SPU: 24 ADPCM voices, ADSR, noise, pitch modulation, reverb, CD input, capture + IRQ.
 #include <algorithm>
 #include <cstring>
@@ -383,13 +384,39 @@ uint16_t spu_read16(uint32_t off) {
     return reg(off);
 }
 
+// ---- key-on log (sound effects the frontend can replay, e.g. the menu cursor sound) -----------
+static SpuKeyOn keyon_log[32];
+static int keyon_n = 0;  // total recorded
+
+static void log_keyon(int vi) {
+    SpuKeyOn& k = keyon_log[keyon_n++ % 32];
+    k.voice = vi;
+    for (int i = 0; i < 8; i++) k.vregs[i] = reg(vi * 16 + i * 2);
+    k.frame = frame_count();
+}
+
+int spu_keyons_since(int64_t frame, SpuKeyOn* out, int max) {
+    int n = 0;
+    for (int i = std::max(0, keyon_n - 32); i < keyon_n && n < max; i++)
+        if (keyon_log[i % 32].frame >= frame) out[n++] = keyon_log[i % 32];
+    return n;
+}
+
+void spu_replay_keyon(const SpuKeyOn& k) {
+    if (k.voice < 0 || k.voice >= 24) return;
+    for (int i = 0; i < 8; i++)
+        if (i != 6) spu_write16((uint32_t)(k.voice * 16 + i * 2), k.vregs[i]);  // 0xC: current volume (read-only)
+    if (k.voice < 16) spu_write16(0x188, (uint16_t)(1u << k.voice));
+    else spu_write16(0x18A, (uint16_t)(1u << (k.voice - 16)));
+}
+
 void spu_write16(uint32_t off, uint16_t v) {
     spu_run_until(now());
     off &= 0x3FE;
     regs[off >> 1] = v;
     switch (off) {
-    case 0x188: for (int i = 0; i < 16; i++) if (v & (1 << i)) key_on(i); break;
-    case 0x18A: for (int i = 0; i < 8; i++) if (v & (1 << i)) key_on(16 + i); break;
+    case 0x188: for (int i = 0; i < 16; i++) if (v & (1 << i)) { key_on(i); log_keyon(i); } break;
+    case 0x18A: for (int i = 0; i < 8; i++) if (v & (1 << i)) { key_on(16 + i); log_keyon(16 + i); } break;
     case 0x18C: for (int i = 0; i < 16; i++) if (v & (1 << i)) key_off(i); break;
     case 0x18E: for (int i = 0; i < 8; i++) if (v & (1 << i)) key_off(16 + i); break;
     case 0x19C: case 0x19E: break;
@@ -481,3 +508,4 @@ void spu_state(StateIO& s) {
 }
 
 }  // namespace psx
+

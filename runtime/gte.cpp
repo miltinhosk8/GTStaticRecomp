@@ -4,6 +4,7 @@
 #include <cstring>
 
 #include "pgxp.h"
+#include "psx.h"
 #include "recomp.h"
 #include "state.h"
 
@@ -129,11 +130,11 @@ void interpolate_color(int64_t m1, int64_t m2, int64_t m3, int shift, bool lm) {
     for (int i = 0; i < 3; i++) set_mac_ir(i + 1, (int64_t)ir[i] * g.IR[0] + in[i], shift, lm);
 }
 
-// Widescreen: projected X is scaled by (4/3) / aspect around the screen center (x/4096), so a
-// wider field of view fits in the game's 4:3 picture, which the frontend shows stretched to
-// that aspect. 4096 = 4:3 (off); 16:9 is exactly 3/4.
-int32_t g_xscale = 4096;
-double g_aspect = 4.0 / 3.0;
+bool g_widescreen = false;
+// 3D is projected 3/4 narrower for a 16:9 picture. The picture itself is shown 16:9, except
+// single-image screens (24-bit: main menu, videos) which keep 4:3 with side bars; the OpenGL
+// renderer keeps 2D text and icons in shape (gpu.cpp, HUD in widescreen).
+static bool ws_active() { return g_widescreen; }
 
 void rtp(int n, int shift, bool lm, bool last) {
     const int16_t* v = g.V[n];
@@ -157,25 +158,28 @@ void rtp(int n, int shift, bool lm, bool last) {
     }
     push_sz(mac[2] >> 12);
     uint32_t hs = divide(g.H, g.SZ[3]);
-    // widescreen: projected X shrinks around the screen center (see g_xscale)
+    // widescreen: projected X shrinks by 3/4 around the screen center, so a 16:9 field
+    // of view fits in the game's 4:3 buffer, which the frontend shows stretched to 16:9
     int64_t sx = (int64_t)hs * g.IR[1];
-    if (g_xscale != 4096) sx = sx * g_xscale / 4096;
+    if (ws_active()) sx = sx * 3 / 4;
     sx += g.OFX;
     int64_t sy = (int64_t)hs * g.IR[2] + g.OFY;
     check_mac0(sx);
     check_mac0(sy);
     uint32_t flag_before = g.FLAG;
     push_sxy((int32_t)(sx >> 16), (int32_t)(sy >> 16));
-    // sub-pixel position of this vertex (no rounding of IR1/IR2 or SZ3, exact division)
-    if (psx::g_pgxp && !((g.FLAG & ~flag_before) & ((1u << 17) | (1u << 14) | (1u << 13))) && mac[2] > 0 &&
+    // sub-pixel position of this vertex (no rounding of IR1/IR2 or SZ3, exact division); recorded
+    // even with PGXP off: the widescreen HUD uses the table to tell 3D primitives from 2D ones
+    if (!((g.FLAG & ~flag_before) & ((1u << 17) | (1u << 14) | (1u << 13))) && mac[2] > 0 &&
         g.IR[1] == (int32_t)(mac[0] >> shift) && g.IR[2] == (int32_t)(mac[1] >> shift)) {
         double z = (double)mac[2];  // view Z << 12
         double scale = (double)g.H * 4096.0 / z;
-        double px = (double)mac[0] / (double)(1 << shift) * scale * (g_xscale / 4096.0) + g.OFX / 65536.0;
+        double px = (double)mac[0] / (double)(1 << shift) * scale * (ws_active() ? 0.75 : 1.0) + g.OFX / 65536.0;
         double py = (double)mac[1] / (double)(1 << shift) * scale + g.OFY / 65536.0;
         int32_t ix = g.SXY[2][0], iy = g.SXY[2][1];
         if (px > ix - 2 && px < ix + 2 && py > iy - 2 && py < iy + 2)
-            psx::pgxp_store((uint16_t)ix | ((uint32_t)(uint16_t)iy << 16), (float)px, (float)py, (float)(z / 4096.0));
+            psx::pgxp_store((uint16_t)ix | ((uint32_t)(uint16_t)iy << 16), (float)px, (float)py, (float)(z / 4096.0),
+                            (float)((double)mac[0] / (double)(1 << shift)), (float)((double)mac[1] / (double)(1 << shift)));
     }
     if (last) {
         int64_t dq = (int64_t)g.DQA * hs + g.DQB;
@@ -473,13 +477,9 @@ void gte_command(CPU*, uint32_t cmd) {
 }  // extern "C"
 
 namespace psx {
-void set_aspect(double a) {
-    if (a < 4.0 / 3.0) a = 4.0 / 3.0;
-    g_aspect = a;
-    g_xscale = (int32_t)(4096.0 * (4.0 / 3.0) / a + 0.5);
-}
-double aspect() { return g_aspect; }
-bool widescreen() { return g_xscale != 4096; }
+void set_widescreen(bool on) { g_widescreen = on; }
+bool widescreen() { return g_widescreen; }
+bool widescreen_now() { return g_widescreen && !gpu_display().rgb24; }
 void gte_state(StateIO& s) {
     s.section(0x47544501);
     s.io(g);

@@ -1,6 +1,8 @@
+#include <cstdlib>
 // High-level emulation of the PS1 BIOS functions Gran Turismo uses, plus boot, Exec and memory cards.
 #include <algorithm>
 #include <cctype>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -39,6 +41,7 @@ struct EvCB {
 static EvCB events[32];
 
 static uint32_t open_event(uint32_t cls, uint32_t spec, uint32_t mode, uint32_t func) {
+    if (cls == 0xF4000001 || cls == 0xF0000011) LOGI("MC EVENT OPEN cls=%08x spec=%08x mode=%08x func=%08x", cls, spec, mode, func);
     for (int i = 0; i < 32; i++) {
         if (events[i].status == 0) {
             events[i] = {cls, spec, mode, func, 0x1000};
@@ -52,9 +55,10 @@ static EvCB* ev(uint32_t h) {
     return i < 32 ? &events[i] : nullptr;
 }
 void deliver_event(uint32_t cls, uint32_t spec) {
+    if (cls == 0xF4000001 || cls == 0xF0000011) LOGI("MC EVENT DELIVER cls=%08x spec=%08x", cls, spec);
     for (auto& e : events) {
         if (e.status != 0x2000 || e.cls != cls || e.spec != spec) continue;
-        if (e.mode == 0x2000) e.status = 0x4000;  // EvMdNOINTR: mark ready
+        if (e.mode == 0x2000) { e.status = 0x4000; if (cls == 0xF4000001 || cls == 0xF0000011) LOGI("MC EVENT READY cls=%08x spec=%08x", cls, spec); }  // EvMdNOINTR: mark ready
         else if (e.mode == 0x1000 && e.func) rt_call(&g_cpu, e.func, 0xFFFFFFF0);  // EvMdINTR
     }
 }
@@ -99,16 +103,33 @@ static void card_format(MemCard& mc) {
 static void card_load(int port, const std::string& path) {
     MemCard& mc = cards[port];
     mc.path = path;
+    LOGI("MC LOAD port=%d path=%s", port + 1, path.c_str());
     FILE* f = fopen(path.c_str(), "rb");
     if (f) {
         mc.data.assign(128 * 1024, 0);
         size_t n = fread(mc.data.data(), 1, mc.data.size(), f);
         fclose(f);
+        LOGI("MC LOAD RESULT port=%d bytes=%zu header=%02x%02x", port + 1, n, mc.data[0], mc.data[1]);
         if (n != mc.data.size() || mc.data[0] != 'M' || mc.data[1] != 'C') {
             LOGW("memory card %s is invalid, formatting", path.c_str());
             card_format(mc);
         }
+        if (n == mc.data.size() && mc.data[0] == 'M' && mc.data[1] == 'C') {
+            int free_count = 0;
+            for (int b = 1; b < 16; b++) {
+                const uint8_t* e = mc.data.data() + b * 128;
+                if ((e[0] & 0xF0) == 0xA0) free_count++;
+                if (e[0] == 0x51) {
+                    char name[21] = {};
+                    memcpy(name, e + 10, 20);
+                    LOGI("MC DIRECTORY port=%d block=%d name=%s size=%u", port + 1, b, name,
+                         (unsigned)(e[4] | (e[5] << 8) | (e[6] << 16) | (e[7] << 24)));
+                }
+            }
+            LOGI("MC DIRECTORY FREE port=%d blocks=%d", port + 1, free_count);
+        }
     } else {
+        LOGW("MC FILE MISSING port=%d path=%s - creating blank card", port + 1, path.c_str());
         card_format(mc);
     }
 }
@@ -156,7 +177,13 @@ static int card_free_blocks(MemCard& mc) {
     return n;
 }
 static int card_create(MemCard& mc, const std::string& name, int nblocks) {
-    if (card_find(mc, name) >= 0 || nblocks < 1 || card_free_blocks(mc) < nblocks) return -1;
+    int existing = card_find(mc, name);
+    int free_count = card_free_blocks(mc);
+    LOGI("MC CREATE REQUEST name=%s blocks=%d free=%d existing=%d", name.c_str(), nblocks, free_count, existing);
+    if (existing >= 0 || nblocks < 1 || free_count < nblocks) {
+        LOGW("MC CREATE FAILED name=%s blocks=%d free=%d existing=%d", name.c_str(), nblocks, free_count, existing);
+        return -1;
+    }
     std::vector<int> blocks;
     for (int b = 1; b < 16 && (int)blocks.size() < nblocks; b++)
         if ((dir_entry(mc, b)[0] & 0xF0) == 0xA0) blocks.push_back(b);
@@ -175,6 +202,7 @@ static int card_create(MemCard& mc, const std::string& name, int nblocks) {
         memset(mc.data.data() + blocks[i] * 8192, 0, 8192);
     }
     mc.dirty = true;
+    LOGI("MC CREATE OK name=%s first=%d blocks=%d", name.c_str(), blocks[0], nblocks);
     return blocks[0];
 }
 static bool card_delete(MemCard& mc, const std::string& name) {
@@ -229,6 +257,7 @@ static uint32_t dir_next(uint32_t dirent) {
         memcpy(name, e + 10, 20);
         if (!wildcard_match(dir_iter.pattern.c_str(), name)) continue;
         dir_iter.next_block = b + 1;
+        LOGI("MC DIRENT HIT port=%d block=%d name=%s", dir_iter.port + 1, b, name);
         // struct DIRENTRY { char name[20]; int attr; int size; DIRENTRY* next; int head; char system[4]; }
         for (int i = 0; i < 20; i++) MEM_SB(dirent + i, (uint8_t)name[i]);
         uint32_t size;
@@ -239,6 +268,7 @@ static uint32_t dir_next(uint32_t dirent) {
         wr32(dirent + 32, b);
         return dirent;
     }
+    LOGI("MC DIRENT MISS port=%d pattern=%s", dir_iter.port + 1, dir_iter.pattern.c_str());
     return 0;
 }
 
@@ -305,8 +335,11 @@ void bios_init() {
     memset(events, 0, sizeof events);
     memset(int_chain, 0, sizeof int_chain);
     custom_exit = 0;
-    card_load(0, g_data_dir + "/memcard1.mcd");
-    card_load(1, g_data_dir + "/memcard2.mcd");
+    // GT_MEMCARD_DIR (testing): memory cards from another folder, so scripted runs never touch
+    // the player's saves
+    std::string dir = getenv("GT_MEMCARD_DIR") ? getenv("GT_MEMCARD_DIR") : g_data_dir;
+    card_load(0, dir + "/memcard1.mcd");
+    card_load(1, dir + "/memcard2.mcd");
 }
 
 static void call_a0(CPU* c, uint32_t fn) {
@@ -424,13 +457,17 @@ static void call_a0(CPU* c, uint32_t fn) {
     case 0x44: g_dma_generation++; break;  // FlushCache: code may have changed, recheck residency
     case 0x49: gpu_write_gp0(a0); break;  // GPU_cw
     case 0x51: LOGW("LoadExec(%s) not supported", read_cstr(a0).c_str()); break;
-    case 0x70: case 0x71: case 0x72: break;  // _bu_init / _96_init / _96_remove
+    case 0x70: case 0x71: case 0x72:
+        LOGI("MC A0 INIT fn=%02x a0=%08x a1=%08x ra=%08x", fn, a0, a1, c->r[31]);
+        break;  // _bu_init / _96_init / _96_remove
     case 0xAB:  // _card_info
+        LOGI("MC CARD_INFO device=%08x", a0);
         if (cards[a0 >> 4 & 1].present) card_event_ok(true);
         else deliver_event(0xF4000001, 0x0100);
         v0 = 1;
         break;
     case 0xAC:  // _card_load
+        LOGI("MC CARD_LOAD device=%08x", a0);
         card_event_ok(true);
         v0 = 1;
         break;
@@ -453,12 +490,14 @@ static void call_b0(CPU* c, uint32_t fn) {
         v0 = 0;
         if (e && e->status == 0x4000) { e->status = 0x2000; v0 = 1; }
         else if (e && e->status == 0x2000) { LOGW("WaitEvent would block"); v0 = 0; }
+        if (e && (e->cls == 0xF4000001 || e->cls == 0xF0000011)) LOGI("MC EVENT WAIT handle=%08x cls=%08x spec=%08x result=%u status=%08x", a0, e->cls, e->spec, v0, e->status);
         break;
     }
     case 0x0B: {  // TestEvent
         EvCB* e = ev(a0);
         v0 = 0;
         if (e && e->status == 0x4000) { e->status = 0x2000; v0 = 1; }
+        if (e && (e->cls == 0xF4000001 || e->cls == 0xF0000011)) LOGI("MC EVENT TEST handle=%08x cls=%08x spec=%08x result=%u status=%08x", a0, e->cls, e->spec, v0, e->status);
         break;
     }
     case 0x0C: if (EvCB* e = ev(a0)) e->status = 0x2000; v0 = 1; break;
@@ -471,16 +510,18 @@ static void call_b0(CPU* c, uint32_t fn) {
         int port;
         std::string name;
         v0 = 0xFFFFFFFF;
-        if (!parse_card_path(path, &port, &name) || !cards[port].present) break;
+        if (!parse_card_path(path, &port, &name)) { LOGW("MC OPEN INVALID path=%s", path.c_str()); break; }
+        LOGI("MC OPEN port=%d name=%s flags=%08x", port + 1, name.c_str(), a1);
+        if (!cards[port].present) { LOGW("MC OPEN ABSENT port=%d", port + 1); break; }
         MemCard& mc = cards[port];
         int first = card_find(mc, name);
         if (a1 & 0x200) {  // FCREATE: number of blocks in the upper 16 bits
             int nb = (int)(a1 >> 16);
-            if (first >= 0) break;
+            if (first >= 0) { LOGW("MC CREATE SKIPPED existing block=%d", first); break; }
             first = card_create(mc, name, nb ? nb : 1);
-            if (first < 0) break;
+            if (first < 0) { LOGW("MC OPEN CREATE FAILED port=%d name=%s", port + 1, name.c_str()); break; }
         }
-        if (first < 0) break;
+        if (first < 0) { LOGI("MC OPEN NOT FOUND port=%d name=%s", port + 1, name.c_str()); break; }
         for (int fd = 2; fd < 16; fd++) {
             if (!files[fd].open) {
                 files[fd] = {true, port, first, 0, (a1 & 0x8000) != 0};
@@ -488,6 +529,7 @@ static void call_b0(CPU* c, uint32_t fn) {
                 break;
             }
         }
+        LOGI("MC OPEN RESULT port=%d name=%s fd=%08x first=%d", port + 1, name.c_str(), v0, first);
         break;
     }
     case 0x33: {  // lseek
@@ -517,11 +559,13 @@ static void call_b0(CPU* c, uint32_t fn) {
             f.pos += chunk;
         }
         v0 = done;
+        LOGI("MC %s fd=%u port=%d requested=%u done=%u pos=%u", fn == 0x34 ? "READ" : "WRITE",
+             a0, f.port + 1, a2, done, f.pos);
         if (f.async) card_event_ok(true);
         if (fn == 0x35) bios_flush_cards();
         break;
     }
-    case 0x36: if (a0 < 16) files[a0].open = false; v0 = a0; bios_flush_cards(); break;
+    case 0x36: LOGI("MC CLOSE fd=%u", a0); if (a0 < 16) files[a0].open = false; v0 = a0; bios_flush_cards(); break;
     case 0x3F: tty_out(read_cstr(a0) + "\n"); break;
     case 0x41: {  // format
         int port;
@@ -534,14 +578,16 @@ static void call_b0(CPU* c, uint32_t fn) {
         int port;
         std::string name;
         v0 = 0;
-        if (!parse_card_path(read_cstr(a0), &port, &name)) break;
+        std::string path = read_cstr(a0);
+        if (!parse_card_path(path, &port, &name)) { LOGW("MC FIRSTFILE INVALID path=%s", path.c_str()); break; }
+        LOGI("MC FIRSTFILE port=%d pattern=%s", port + 1, name.c_str());
         dir_iter.port = port;
         dir_iter.pattern = name.empty() ? "*" : name;
         dir_iter.next_block = 1;
         v0 = dir_next(a1);
         break;
     }
-    case 0x43: v0 = dir_next(a0); break;  // nextfile
+    case 0x43: v0 = dir_next(a0); LOGI("MC NEXTFILE result=%08x", v0); break;  // nextfile
     case 0x45: {  // delete
         int port;
         std::string name;
@@ -552,10 +598,12 @@ static void call_b0(CPU* c, uint32_t fn) {
         }
         break;
     }
-    case 0x4A: case 0x4B: case 0x4C: case 0x50: break;  // InitCard/StartCard/StopCard/allow_new_card
+    case 0x4A: case 0x4B: case 0x4C: case 0x50: LOGI("MC CONTROL B0:%02x a0=%08x a1=%08x a2=%08x ra=%08x", fn, a0, a1, a2, c->r[31]); break;  // InitCard/StartCard/StopCard/allow_new_card
     case 0x4E: case 0x4F: {  // write_card_sector / read_card_sector (port, sector, buf)
-        MemCard& mc = cards[(a0 >> 4) & 1];
+        int port = (a0 >> 4) & 1;
+        MemCard& mc = cards[port];
         uint32_t sec = a1 & 1023;
+        if (sec < 16) LOGI("MC RAW %s port=%d device=%08x sector=%u", fn == 0x4E ? "WRITE" : "READ", port + 1, a0, sec);
         uint8_t* p = mc.data.data() + sec * 128;
         if (fn == 0x4E) { for (int i = 0; i < 128; i++) p[i] = (uint8_t)MEM_LB(a2 + i); mc.dirty = true; bios_flush_cards(); }
         else for (int i = 0; i < 128; i++) MEM_SB(a2 + i, p[i]);
@@ -620,6 +668,10 @@ void bios_call(CPU* c, uint32_t vector) {
         LOGD("BIOS %02X:%02X a0=%08x a1=%08x a2=%08x a3=%08x ra=%08x", vector, fn, c->r[4], c->r[5], c->r[6], c->r[7], c->r[31]);
     // pure string/memory helpers can be replayed; everything else counts as I/O
     if (g_in_verify && !(vector == 0xA0 && ((fn >= 0x13 && fn <= 0x2E) || fn == 0x44))) verify_abandon();
+    if ((vector == 0xA0 && (fn == 0x70 || fn == 0x71 || fn == 0x72 || fn == 0xAB || fn == 0xAC)) ||
+        (vector == 0xB0 && ((fn >= 0x32 && fn <= 0x36) || (fn >= 0x41 && fn <= 0x50) || (fn >= 0x07 && fn <= 0x0D))))
+        LOGI("MC BIOS ENTRY %02X:%02X a0=%08x a1=%08x a2=%08x ra=%08x", vector, fn,
+             c->r[4], c->r[5], c->r[6], c->r[31]);
     if (vector == 0xA0) call_a0(c, fn);
     else if (vector == 0xB0) call_b0(c, fn);
     else call_c0(c, fn);
@@ -737,6 +789,7 @@ static std::vector<uint8_t> unpack_exe(const std::vector<uint8_t>& exe, const ch
 }
 
 static uint32_t g_boot_pc;
+const char* g_cur_exe = "SCUS_941.94";  // program running now (menus, race...)
 
 // A0:43 Exec. GT loads the next program's file itself, copies its text to 0x80010000 with
 // code running from the stack, then calls Exec, which never returns here. The old
@@ -745,7 +798,16 @@ static void bios_exec(CPU* c, uint32_t hdr, uint32_t argc, uint32_t argv) {
     uint32_t pc = rd32(hdr), gp = rd32(hdr + 4);
     uint32_t baddr = rd32(hdr + 0x18), bsize = rd32(hdr + 0x1C);
     uint32_t saddr = rd32(hdr + 0x20), ssize = rd32(hdr + 0x24);
-    LOGI("Exec: entry %08x gp %08x stack %08x+%x (ra=%08x)", pc, gp, saddr, ssize, c->r[31]);
+    // which program is starting (each one has its own gp; values from data/exe/exes.json)
+    static const struct { uint32_t gp; const char* name; } kExes[] = {
+        {0x8003FD80u, "SCUS_941.94"}, {0x8007D780u, "GTOS.EXE"},  {0x800852E0u, "GTMENU.EXE"},
+        {0x800BB940u, "GTMAIN.EXE"},  {0x8004ABD0u, "GTEND.EXE"},
+    };
+    g_cur_exe = "?";
+    for (const auto& e : kExes)
+        if (e.gp == gp) g_cur_exe = e.name;
+    LOGI("Exec %s at frame %lld: entry %08x gp %08x stack %08x+%x (ra=%08x)", g_cur_exe, (long long)frame_count(), pc,
+         gp, saddr, ssize, c->r[31]);
     for (uint32_t i = 0; i < bsize; i += 4) wr32(baddr + i, 0);
     if (saddr) c->r[29] = c->r[30] = saddr + ssize;
     c->r[28] = gp;
@@ -796,6 +858,14 @@ void bios_boot(CPU* c) {
     wr32(0xC100 + 0x70, 0x3C1A0000);         // lui k0, 0x0000
     wr32(0xC100 + 0x74, 0x375AC800);         // ori k0, k0, 0xC800
     wr32(0xC400 + 0x5B * 4, 0x0000D000);     // B0[5B] ChangeClearPad
+    // Device table (kernel 0x150 = table, 0x154 = size; entries of 0x50 bytes, name pointer
+    // first). PsyQ's fixed firstfile looks for the "bu" (memory card) device there, patches one
+    // of its handlers and then calls the BIOS firstfile; without a "bu" entry it reports no
+    // files at all (the game's auto load at boot said "file not found").
+    wr32(0x150, 0x0000E000);
+    wr32(0x154, 0x50);
+    wr32(0xE000, 0x0000E100);  // name
+    wr32(0xE100, 0x00007562);  // "bu"
 
     c->r[28] = gp;
     c->r[29] = 0x801FFF00;  // SYSTEM.CNF: STACK = 801fff00
@@ -827,3 +897,4 @@ void bios_state(StateIO& s) {
 }
 
 }  // namespace psx
+

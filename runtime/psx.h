@@ -86,15 +86,36 @@ const uint16_t* gpu_vram();  // internal resolution: (1024*scale) x (512*scale)
 uint16_t gpu_vram_native(int x, int y);
 void gpu_sync();  // finish queued rendering before reading VRAM
 void gpu_convert_display(uint32_t* dst, int pitch_px, int x, int y, int w, int h);
+void gpu_convert_display_out(uint32_t* dst, int pitch_px, int x, int y, int w, int h, int out_w, int out_h);
 int gpu_scale();
 void gpu_set_scale(int scale);  // 1, 2, 4 or 8 (rounded down to a power of two)
+bool gpu_set_gl(bool on, int scale);  // OpenGL renderer on/off; returns whether it is on
+int gpu_max_scale();                  // OpenGL: up to 18x (8K); software: 4x
+// widescreen race HUD (OpenGL): 2 = back to its shape, at the screen's corners; 1 = 4:3 in the
+// centre; 0 = stretched
+void gpu_set_hud_mode(int m);
+int gpu_hud_mode();
+bool gpu_gl();
+// OpenGL texture filter: 0 nearest (PS1), 1 bilinear, 2 JINC2, 3 xBR (light); sprites: HUD, text too
+void gpu_set_texture_filter(int mode, bool sprites);
+int gpu_texture_filter();
+// car paint shine (OpenGL, car screens): specular highlight and sky reflection
+void gpu_set_car_shine(bool on);
+bool gpu_car_shine();
+bool gpu_texture_filter_sprites();
 void gpu_set_dither(bool on);
 bool gpu_dither();
+// texture catalog / replacement (gpu.cpp)
+const char* gpu_texdump_cycle();  // F4: OFF -> CARRO -> PISTA -> MENUS; returns notice text
+int gpu_texrep_toggle();          // F12: reload replacements (count) or switch off (-1)
+int gpu_texrep_reload();
+void gpu_texdump_flush();         // write the catalog of the capture in progress
+extern int g_cd_run_start, g_cd_last_lba;  // cdrom.cpp: most recent run of data sectors read
 
 // ---- enhancements (hooks.cpp) -------------------------------------------------------
-void set_aspect(double aspect);  // 4/3 = original; wider renders a wider field of view
-double aspect();
-bool widescreen();
+void set_widescreen(bool on);
+bool widescreen();      // the user's setting
+bool widescreen_now();  // in effect now: the setting, in races and replays only (GTMAIN.EXE)
 
 // ---- SPU ---------------------------------------------------------------------------
 void spu_init();
@@ -104,9 +125,23 @@ void spu_dma_write(const uint32_t* src, int words);
 void spu_dma_read(uint32_t* dst, int words);
 void spu_cd_audio(const int16_t* stereo, int frames, int rate);  // XA / CDDA input
 void spu_run_until(int64_t cycles);
+// voices started by the game (key-on), with their registers, to replay a sound effect later
+struct SpuKeyOn {
+    int32_t voice;
+    uint16_t vregs[8];  // voice registers 0..0xE at key-on (volume, pitch, start, ADSR, repeat)
+    int64_t frame;
+};
+int spu_keyons_since(int64_t frame, SpuKeyOn* out, int max);  // oldest first
+void spu_replay_keyon(const SpuKeyOn& k);
 
 // ---- CD-ROM -------------------------------------------------------------------------
 bool cd_open(const std::string& path);
+// language: false = Portuguese (translated disc files in traducao/disco and textures under
+// textures/replace/**/traducao), true = the game's original English
+bool cd_english();
+void cd_set_english(bool en);
+void gpu_language_changed();
+void gpu_tela_capture(const std::string& dir);  // Delete key: 2D textures of this screen -> dir
 void cd_init();
 uint8_t cd_read8(int reg);
 void cd_write8(int reg, uint8_t v);
@@ -158,6 +193,7 @@ void frontend_vblank();
 void frontend_audio(const int16_t* stereo, int frames);
 void frontend_poll_input();
 extern bool g_quit;
+extern const char* g_cur_exe;  // GT program running now: GTOS.EXE, GTMENU.EXE, GTMAIN.EXE... (bios.cpp)
 extern std::string g_data_dir;
 
 }  // namespace psx

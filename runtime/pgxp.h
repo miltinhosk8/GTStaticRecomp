@@ -11,7 +11,12 @@ namespace psx {
 
 extern bool g_pgxp;
 
-void pgxp_store(uint32_t sxy, float x, float y, float z);
+void pgxp_store(uint32_t sxy, float x, float y, float z, float vx = 0, float vy = 0);
 bool pgxp_lookup(uint32_t sxy, float* x, float* y, float* z);
+// view-space position (camera coordinates, before projection) of a projected vertex
+bool pgxp_lookup_view(uint32_t sxy, float* vx, float* vy, float* vz);
+// frames since the entry for sxy was stored (large if never): an entry from long ago matched by a
+// 2D primitive is a coincidence, not a 3D vertex
+int64_t pgxp_age(uint32_t sxy);
 
 }  // namespace psx

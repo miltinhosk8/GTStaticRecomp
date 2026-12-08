@@ -142,13 +142,32 @@ static void frame_debug_hooks() {
         fprintf(g_hash_log, "%lld %lld %016llx\n", (long long)frames, (long long)g_cpu.cycles, (unsigned long long)h);
         fflush(g_hash_log);
     }
-    if (frames == g_dump_frame) {
+    // GT_DUMP_EVERY=N with --dump-at F path: dump at F, F+N, F+2N... (path gets the frame number)
+    static int64_t dump_every = getenv("GT_DUMP_EVERY") ? atoll(getenv("GT_DUMP_EVERY")) : 0;
+    std::string dump_path = g_dump_path;
+    bool dump_now = frames == g_dump_frame;
+    if (dump_every > 0 && g_dump_frame >= 0 && frames >= g_dump_frame && (frames - g_dump_frame) % dump_every == 0) {
+        dump_now = true;
+        dump_path += "_" + std::to_string((long long)frames);
+    }
+    if (dump_now) {
+        const std::string& g_dump_path = dump_path;
         FILE* f = fopen(g_dump_path.c_str(), "wb");
         if (f) {
             fwrite(g_ram, 1, sizeof g_ram, f);
             fwrite(g_scratch, 1, sizeof g_scratch, f);
             fwrite(g_cpu.r, 4, 32, f);
             fclose(f);
+        }
+        // native VRAM (1024x512 16-bit) next to it, for matching RAM tables with textures
+        if (FILE* v = fopen((g_dump_path + ".vram").c_str(), "wb")) {
+            gpu_sync();
+            for (int y = 0; y < 512; y++)
+                for (int x = 0; x < 1024; x++) {
+                    uint16_t p = gpu_vram_native(x, y);
+                    fwrite(&p, 2, 1, v);
+                }
+            fclose(v);
         }
     }
 }
