@@ -5,6 +5,41 @@
 > Acréscimos desta versão: tradução PT-BR (pasta `traducao/` e `tools/traducao/`), launcher
 > `GT1Launcher`, renderizador em tela cheia e ferramentas de texturas HD (`tools/hd/`, `tools/texturas/`).
 > Nenhum dado ou código do jogo está incluído: é preciso ter o seu próprio disco.
+>
+> > **Versão modificada por [miltinhosk8](https://github.com/miltinhosk8)** do projeto original
+> [GTStaticRecomp](https://github.com/LorenzoAlfaro/GTStaticRecomp) de Lorenzo Alfaro (licença MIT).
+> Nenhum dado ou código do jogo está incluído: é preciso ter o seu próprio disco (USA, SCUS-94194).
+
+## O que esta versão acrescenta
+
+### Tradução para português (PT-BR) não 100%
+- Textos do disco traduzidos: carteiras, frases de corrida, menus, memory card, ajustes e campeonatos
+  (`MESSAGES.DAT`) e os menus do modo Arcade (`ARCADE.DAT` / `ARCADE2.DAT`).
+- Telas da oficina traduzidas (turbo, motor, freios, suspensão, câmbio, pneus, peso...) e concessionárias.
+- Idioma escolhido no launcher (Português / English).
+- O que ainda falta está em [`traducao/FALTA_TRADUZIR.md`](traducao/FALTA_TRADUZIR.md).
+
+(arraste a imagem aqui)
+
+### Launcher (GT1Launcher.exe)
+- Tela própria com logo, botão JOGAR e configurações por categoria.
+- Escolha da imagem do disco (.cue/.bin), idioma, renderizador (CPU ou GPU) e resolução.
+
+(arraste a imagem aqui)
+
+### Gráficos
+- Renderizador por GPU (OpenGL) além do software original.
+- Telas fixas do jogo (apresentação, título, menu inicial) trocadas por imagens em alta resolução.
+- Menu inicial com item "Sair" e confirmação "SAIR DO JOGO?".
+- Menu F1 dentro do jogo e notificações na tela.
+
+(arraste a imagem aqui)
+
+### Ferramentas (pasta `tools/`)
+- `tools/texturas/` – visualizador de texturas capturadas (F4), com exportação e troca de texturas.
+- `tools/hd/` – ampliação de texturas com IA (Real-ESRGAN) e repintura guiada.
+- `tools/traducao/` – extração, tradução e montagem dos textos e telas.
+- `tools/fonte/` – tabela das fontes do jogo, para escrever textos em português.
 
 
 A static recompilation of **Gran Turismo** (PlayStation, USA, SCUS-94194, v1.1) for Windows.
